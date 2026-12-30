@@ -1,8 +1,10 @@
 from cryptography.fernet import Fernet
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.exceptions import InvalidKey
 from argon2.low_level import Type, hash_secret_raw
 import os
+import json
 
 MASTERDBPATH = "./db/master.db"
 KEYPATH = "./db/dbKey.key"
@@ -38,7 +40,14 @@ def deriveKey(masterPassword, keySalt):
         type=Type.ID
     )
 
+def encryptEntry(key, entry):
+    nonce = os.urandom(12)
+    plainText = json.dumps(entry).encode("utf-8")
+    return nonce, AESGCM(nonce,plainText,None)
 
+def decryptEntry(key,nonce,cipherText):
+    plaintext = AESGCM(key).decrypt(nonce,cipherText,None)
+    return json.loads(plaintext)
 
 # def encrypt():
 #     fernet = Fernet(getKey())

@@ -1,7 +1,7 @@
 from account import Account
-from crypt import encrypt, decrypt
+from crypt import encryptEntry, decryptEntry,deriveKey,verifyMasterPassword
 import sqlite3
-from crypt import deriveKey, verifyMasterPassword
+from datetime import datetime, timezone
 
 MASTERDBPATH = "./db/master.db"
 
@@ -35,3 +35,13 @@ def loginAttempt():
         raise SystemExit("Wrong master password")
 
     return deriveKey(password, keySalt)
+
+def addEntry(key, entry):
+    nonce, ciphertext = encryptEntry(key,entry)
+    now = datetime.now(timezone.utc).isoformat()
+    conn = sqlite3.Connection(MASTERDBPATH)
+    cur = conn.cursor()
+    cur.execute("""
+            INSERT INTO entries (nonce, ciphertext, updated_at) VALUES (?, ?, ?)""",
+            (nonce,ciphertext,now),)
+    

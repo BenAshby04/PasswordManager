@@ -14,3 +14,10 @@ def AddPassword(account):
     conn.commit()
     conn.close()
     encrypt()
+
+def GetSalt():
+    conn = sqlite3.Connection(MASTERDBPATH)
+    cur = conn.cursor()
+    cur.execute("SELECT salt FROM vault_meta WHERE id = 1")
+    conn.close()
+    return cur.fetchone()

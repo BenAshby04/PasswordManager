@@ -1,6 +1,7 @@
 from cryptography.fernet import Fernet
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 from cryptography.exceptions import InvalidKey
+from argon2.low_level import Type, hash_secret_raw
 import os
 
 MASTERDBPATH = "./db/master.db"
@@ -26,7 +27,16 @@ def verifyMasterPassword(password: str, storedHash: str):
         return False
     return True
 
-
+def deriveKey(masterPassword, keySalt):
+    return hash_secret_raw(
+        secret=masterPassword.encode("utf-8"),
+        salt=keySalt,
+        time_cost=3,
+        memory_cost= 64*1024,
+        parallelism=4,
+        hash_len=32,
+        type=Type.ID
+    )
 
 
 

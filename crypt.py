@@ -6,9 +6,8 @@ import os
 MASTERDBPATH = "./db/master.db"
 KEYPATH = "./db/dbKey.key"
 
-def hashMasterPassword(password: str):
-    salt = os.urandom(16)
-
+def hashMasterPassword(password: str, salt: bytes):
+    
     kdf = Argon2id(
         salt=salt,
         length=32,
@@ -27,28 +26,26 @@ def verifyMasterPassword(password: str, storedHash: str):
         return False
     return True
 
-def getKey():
-    with open (KEYPATH, "r") as f:
-        key = f.readline()
-    return key
 
 
-def encrypt():
-    fernet = Fernet(getKey())
-    with open (MASTERDBPATH, "rb") as f:
-        original = f.read()
 
-    encrypted = fernet.encrypt(original)
 
-    with open(MASTERDBPATH, "wb"):
-        f.write(encrypted)
+# def encrypt():
+#     fernet = Fernet(getKey())
+#     with open (MASTERDBPATH, "rb") as f:
+#         original = f.read()
 
-def decrypt():
-    fernet = Fernet(getKey())
-    with open(MASTERDBPATH, "rb") as f:
-        encrypted = f.read()
+#     encrypted = fernet.encrypt(original)
 
-    original = fernet.decrypt(encrypted)
+#     with open(MASTERDBPATH, "wb"):
+#         f.write(encrypted)
 
-    with open(MASTERDBPATH, "wb") as f:
-        f.write(original)
+# def decrypt():
+#     fernet = Fernet(getKey())
+#     with open(MASTERDBPATH, "rb") as f:
+#         encrypted = f.read()
+
+#     original = fernet.decrypt(encrypted)
+
+#     with open(MASTERDBPATH, "wb") as f:
+#         f.write(original)

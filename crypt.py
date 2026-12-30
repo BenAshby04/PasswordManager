@@ -29,7 +29,7 @@ def verifyMasterPassword(password: str, storedHash: str):
         return False
     return True
 
-def deriveKey(masterPassword, keySalt):
+def deriveKey(masterPassword: str, keySalt: bytes):
     return hash_secret_raw(
         secret=masterPassword.encode("utf-8"),
         salt=keySalt,
@@ -40,12 +40,12 @@ def deriveKey(masterPassword, keySalt):
         type=Type.ID
     )
 
-def encryptEntry(key, entry):
+def encryptEntry(key: bytes, entry: dict):
     nonce = os.urandom(12)
     plainText = json.dumps(entry).encode("utf-8")
     return nonce, AESGCM(key).encrypt(nonce,plainText,None)
 
-def decryptEntry(key,nonce,cipherText):
+def decryptEntry(key: bytes,nonce:bytes,cipherText: bytes):
     plaintext = AESGCM(key).decrypt(nonce,cipherText,None)
     return json.loads(plaintext)
 

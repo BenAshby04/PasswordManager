@@ -2,7 +2,7 @@ from account import Account
 from crypt import encryptEntry, decryptEntry,deriveKey,verifyMasterPassword
 import sqlite3
 from datetime import datetime, timezone
-
+import json
 MASTERDBPATH = "./db/master.db"
 
 
@@ -26,7 +26,7 @@ def loginAttempt():
 
     return deriveKey(password, keySalt)
 
-def addEntry(key, entry):
+def addEntry(key: bytes, entry: dict):
     nonce, ciphertext = encryptEntry(key,entry)
     now = datetime.now(timezone.utc).isoformat()
     conn = sqlite3.Connection(MASTERDBPATH)
@@ -35,7 +35,7 @@ def addEntry(key, entry):
             INSERT INTO entries (nonce, ciphertext, updated_at) VALUES (?, ?, ?)""",
             (nonce,ciphertext,now),)
 
-def find_entries(key, website_name):
+def find_entries(key: bytes, website_name: str):
     matches = []
     conn = sqlite3.Connection(MASTERDBPATH)
     for entry_id, nonce, ciphertext in conn.execute(

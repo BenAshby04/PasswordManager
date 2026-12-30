@@ -34,4 +34,14 @@ def addEntry(key, entry):
     cur.execute("""
             INSERT INTO entries (nonce, ciphertext, updated_at) VALUES (?, ?, ?)""",
             (nonce,ciphertext,now),)
-    
+
+def find_entries(key, website_name):
+    matches = []
+    conn = sqlite3.Connection(MASTERDBPATH)
+    for entry_id, nonce, ciphertext in conn.execute(
+        "SELECT id, nonce, ciphertext FROM entries"
+    ):
+        entry = decryptEntry(key, nonce, ciphertext)
+        if entry["website_name"].lower() == website_name.lower():
+            matches.append({"id": entry_id, **entry})
+    return matches

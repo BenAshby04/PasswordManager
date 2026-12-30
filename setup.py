@@ -15,13 +15,11 @@ def checkIfExists():
 def createDB():
     conn = sqlite3.Connection(MASTERDBPATH)
     cur = conn.cursor()
-    cur.execute("""CREATE TABLE IF NOT EXISTS credentials (
-    id           INTEGER PRIMARY KEY AUTOINCREMENT,
-    website_name TEXT NOT NULL,
-    url          TEXT,
-    username     TEXT NOT NULL,
-    password     TEXT NOT NULL,
-    notes        TEXT);""")
+    cur.execute("""CREATE TABLE IF NOT EXISTS entries (
+    id           INTEGER PRIMARY KEY,
+    nonce        BLOB NOT NULL,
+    ciphertext   BLOB NOT NULL,
+    updated_at   TEXT NOT NULL);""")
 
     cur.execute("""CREATE TABLE IF NOT EXISTS vault_meta(
     id              INTEGER PRIMARY KEY CHECK (id=1),

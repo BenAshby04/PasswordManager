@@ -22,6 +22,10 @@ def createDB():
     password     TEXT NOT NULL,
     notes        TEXT
                         );""")
+    cur.execute("""CREATE TABLE IF NOT EXISTS vault_meta(
+    id              INTEGER PRIMARY KEY CHECK (id=1),
+    salt            BLOB NOT NULL )""")
+    cur.execute("INSERT OR IGNORE INTO vault_meta VALUES (1,?)", (os.urandom(16),))
     
     conn.commit()
     conn.close()

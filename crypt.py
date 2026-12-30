@@ -49,22 +49,3 @@ def decryptEntry(key,nonce,cipherText):
     plaintext = AESGCM(key).decrypt(nonce,cipherText,None)
     return json.loads(plaintext)
 
-# def encrypt():
-#     fernet = Fernet(getKey())
-#     with open (MASTERDBPATH, "rb") as f:
-#         original = f.read()
-
-#     encrypted = fernet.encrypt(original)
-
-#     with open(MASTERDBPATH, "wb"):
-#         f.write(encrypted)
-
-# def decrypt():
-#     fernet = Fernet(getKey())
-#     with open(MASTERDBPATH, "rb") as f:
-#         encrypted = f.read()
-
-#     original = fernet.decrypt(encrypted)
-
-#     with open(MASTERDBPATH, "wb") as f:
-#         f.write(original)

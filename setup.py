@@ -21,12 +21,12 @@ def createDB():
     url          TEXT,
     username     TEXT NOT NULL,
     password     TEXT NOT NULL,
-    notes        TEXT
-                        );""")
+    notes        TEXT);""")
+
     cur.execute("""CREATE TABLE IF NOT EXISTS vault_meta(
     id              INTEGER PRIMARY KEY CHECK (id=1),
     password_hash   TEXT NOT NULL,
-    salt            BLOB NOT NULL)""")
+    salt            BLOB NOT NULL);""")
     conn.commit()
 
     row = cur.execute("SELECT * FROM vault_meta LIMIT 1").fetchone()

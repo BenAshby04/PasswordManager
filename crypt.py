@@ -43,7 +43,7 @@ def deriveKey(masterPassword, keySalt):
 def encryptEntry(key, entry):
     nonce = os.urandom(12)
     plainText = json.dumps(entry).encode("utf-8")
-    return nonce, AESGCM(nonce,plainText,None)
+    return nonce, AESGCM(key).encrypt(nonce,plainText,None)
 
 def decryptEntry(key,nonce,cipherText):
     plaintext = AESGCM(key).decrypt(nonce,cipherText,None)

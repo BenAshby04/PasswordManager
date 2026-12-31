@@ -7,7 +7,6 @@ import os
 import json
 
 MASTERDBPATH = "./db/master.db"
-KEYPATH = "./db/dbKey.key"
 
 def hashMasterPassword(password: str, salt: bytes):
     

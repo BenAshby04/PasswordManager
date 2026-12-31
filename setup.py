@@ -4,13 +4,12 @@ from cryptography.fernet import Fernet
 from crypt import hashMasterPassword
 
 MASTERDBPATH = "./db/master.db"
-KEYPATH = "./db/dbKey.key"
+
 
 def checkIfExists():
     if not os.path.isfile(MASTERDBPATH):
         createDB()
-    if not os.path.isfile(KEYPATH):
-        createEncryptionKey()
+
         
 def createDB():
     conn = sqlite3.Connection(MASTERDBPATH)
@@ -38,9 +37,3 @@ def createDB():
         
     conn.commit()
     conn.close()
-
-def createEncryptionKey():
-    key = Fernet.generate_key()
-
-    with open(KEYPATH, 'wb') as f:
-        f.write(key)
